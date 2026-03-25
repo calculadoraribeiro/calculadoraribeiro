@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <base target="_top">
+  <?!= include('Style'); ?>
+</head>
+
+<body>
+
+<div class="header">
+
+  <div class="titulo">
+    CALCULADORA RIBEIRO
+  </div>
+
+  <div class="subtitulo">
+    FERRAMENTA DE PLANEJAMENTO PARA INDICADORES ODONTOLÓGICOS
+  </div>
+
+</div>
+
+<div class="instrucoes-box">
+
+  <div class="titulo-instrucoes">
+    Instruções de uso:
+  </div>
+
+  <div class="texto">
+
+    <p>Preencher todos os campos.</p>
+
+    <p>
+    Para inserção de dados quadrimestrais realizar o preenchimento de apenas
+    1 dos campos "MÊS 01".
+    </p>
+
+    <p>
+    A previsibilidade futura está relacionada aos quantitativos anteriores.
+    </p>
+
+    <p>
+    Resultados na prática demandam de dados SIAPS e SCNES repassados corretamente.
+    </p>
+
+  </div>
+
+</div>
+
+<div class="dados-esf">
+
+<div class="titulo-dados">
+<b>Dados sobre sua ESF:</b>
+</div>
+
+<div class="linha">
+População Adscrita da ESF:
+<input type="number" id="F14" class="campo-pequeno" oninput="calcularB1()">
+</div>
+
+<div class="linha">
+Número de crianças de 06 a 12 anos contidas na população adscrita da ESF:
+<input type="number" id="I16" class="campo-pequeno" oninput="calcularB4()">
+</div>
+
+<div class="bloco">
+
+Número de primeiras consultas programáticas feitas nos últimos 4 meses:
+
+<div class="meses">
+<span>MÊS 01</span>
+<span>MÊS 02</span>
+<span>MÊS 03</span>
+<span>MÊS 04</span>
+</div>
+
+<div class="campos-meses">
+<input type="number" id="D20" oninput="calcularB2()">
+<input type="number" id="E20" oninput="calcularB2()">
+<input type="number" id="F20" oninput="calcularB2()">
+<input type="number" id="G20" oninput="calcularB2()">
+</div>
+
+</div>
+
+
+<div class="bloco">
+
+Número de exodontias unitárias ou múltiplas realizadas nos últimos 4 meses:
+
+<div class="meses">
+<span>MÊS 01</span>
+<span>MÊS 02</span>
+<span>MÊS 03</span>
+<span>MÊS 04</span>
+</div>
+
+<div class="campos-meses">
+<input type="number" id="D24" oninput="calcularB3()">
+<input type="number" id="E24" oninput="calcularB3()">
+<input type="number" id="F24" oninput="calcularB3()">
+<input type="number" id="G24" oninput="calcularB3()">
+</div>
+
+</div>
+
+
+<div class="bloco">
+
+Número de procedimentos individuais realizados nos últimos 4 meses:
+
+<div class="meses">
+<span>MÊS 01</span>
+<span>MÊS 02</span>
+<span>MÊS 03</span>
+<span>MÊS 04</span>
+</div>
+
+<div class="campos-meses">
+<input type="number" id="D28" oninput="calcularB5()">
+<input type="number" id="E28" oninput="calcularB5()">
+<input type="number" id="F28" oninput="calcularB5()">
+<input type="number" id="G28" oninput="calcularB5()">
+</div>
+
+</div>
+
+
+<div class="bloco">
+
+Número de procedimentos restauradores realizados nos últimos 4 meses:
+
+<div class="meses">
+<span>MÊS 01</span>
+<span>MÊS 02</span>
+<span>MÊS 03</span>
+<span>MÊS 04</span>
+</div>
+
+<div class="campos-meses">
+<input type="number" id="D32" oninput="calcularB6()">
+<input type="number" id="E32" oninput="calcularB6()">
+<input type="number" id="F32" oninput="calcularB6()">
+<input type="number" id="G32" oninput="calcularB6()">
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="resultados">
+
+<div class="titulo-resultados">
+<b>Resultados:</b>
+</div>
+
+<!-- INDICADOR B1 -->
+
+<div class="indicador-box">
+
+<div class="indicador-titulo">
+INDICADOR B1: PRIMEIRA CONSULTA ODONTOLÓGICA PROGRAMÁTICA
+</div>
+
+<div class="indicador-descricao">
+Primeiras consultas odontológicas programáticas por mês em usuários sem 1ª consulta ou tratamento concluído nos últimos 12 meses com o mesmo profissional. Acima de:
+</div>
+
+<table class="tabela-indicador">
+
+<tr>
+<th class="otimo">ÓTIMO</th>
+<th class="bom">BOM</th>
+<th class="suficiente">SUFICIENTE</th>
+<th class="regular">REGULAR</th>
+</tr>
+
+<tr>
+<td id="E42">0</td>
+<td id="F42">0</td>
+<td id="G42">0</td>
+<td id="H42">0</td>
+</tr>
+
+</table>
+
+</div>
+
+<!-- INDICADOR B2 -->
+
+<div class="indicador-box">
+
+<div class="indicador-titulo">
+INDICADOR B2: TRATAMENTO CONCLUÍDO
+</div>
+
+<div class="indicador-descricao">
+Tratamentos concluídos por mês. Média atual: Referente ao indicado - Com B1 Ideal: Referente ao calculado.
+</div>
+
+<table class="tabela-indicador">
+
+<tr>
+<th></th>
+<th class="otimo">ÓTIMO</th>
+<th class="bom">BOM</th>
+<th class="suficiente">SUFICIENTE</th>
+<th class="regular">REGULAR</th>
+</tr>
+
+<tr>
+<td><b>MÉDIA ATUAL</b></td>
+<td id="E47">0</td>
+<td id="F47">0</td>
+<td id="G47">0</td>
+<td id="H47">0</td>
+</tr>
+
+<tr>
+<td><b>COM B1 IDEAL</b></td>
+<td id="E48">0</td>
+<td id="F48">0</td>
+<td id="G48">0</td>
+<td id="H48">0</td>
+</tr>
+
+</table>
+
+
+<!-- INDICADOR B3 -->
+
+<div class="indicador-box">
+
+<div class="indicador-titulo">
+INDICADOR B3: TAXA DE EXODONTIA
+</div>
+
+<div class="indicador-descricao">
+Resultado para 50% de aumento, manter ou 50% de redução, baseado na média quadrimestral visto dinamicidade.
+Tratamentos preventivos individuais necessários por mês para (x) exos mês:
+</div>
+
+<table class="tabela-indicador">
+
+<tr>
+<th>EXOS MÊS</th>
+<th class="otimo">ÓTIMO</th>
+<th class="bom">BOM</th>
+<th class="suficiente">SUFICIENTE</th>
+<th class="regular">REGULAR</th>
+</tr>
+
+<tr>
+<td id="D54">0</td>
+<td id="E54">0</td>
+<td id="F54">0</td>
+<td id="G54">0</td>
+<td id="H54">0</td>
+</tr>
+
+<tr>
+<td id="D55">0</td>
+<td id="E55">0</td>
+<td id="F55">0</td>
+<td id="G55">0</td>
+<td id="H55">0</td>
+</tr>
+
+<tr>
+<td id="D56">0</td>
+<td id="E56">0</td>
+<td id="F56">0</td>
+<td id="G56">0</td>
+<td id="H56">0</td>
+</tr>
+
+<tr>
+<td><b>PROPORÇÃO</b></td>
+<td>1 : 9</td>
+<td>1 : 7</td>
+<td>1 : 6</td>
+<td>-</td>
+</tr>
+
+</table>
+
+<!-- INDICADOR B4 -->
+
+<div class="indicador-box">
+
+<div class="indicador-titulo">
+INDICADOR B4 - ESCOVAÇÃO SUPERVISIONADA EM FAIXA ETÁRIA ESCOLAR
+</div>
+
+<div class="indicador-descricao">
+Crianças de 6 a 12 anos participantes da escovação supervisionada:
+</div>
+
+<table class="tabela-indicador">
+
+<tr>
+<th class="otimo">ÓTIMO</th>
+<th class="bom">BOM</th>
+<th class="suficiente">SUFICIENTE</th>
+<th class="regular">REGULAR</th>
+</tr>
+
+<tr>
+<td id="E62">0</td>
+<td id="F62">0</td>
+<td id="G62">0</td>
+<td id="H62">0</td>
+</tr>
+
+</table>
+
+<!-- INDICADOR B5 -->
+
+<div class="indicador-box">
+
+<div class="indicador-titulo">
+INDICADOR B5 - PROCEDIMENTOS ODONTOLÓGICOS PREVENTIVOS
+</div>
+
+<div class="indicador-descricao">
+Procedimentos odontológicos preventivos individuais necessários em relação à média quadrimestral total de procedimentos:
+</div>
+
+<table class="tabela-indicador">
+
+<tr>
+<th>MÉDIA</th>
+<th class="otimo">ÓTIMO</th>
+<th class="bom">BOM</th>
+<th class="suficiente">SUFICIENTE</th>
+<th class="regular">REGULAR</th>
+</tr>
+
+<tr>
+<td id="D67">0</td>
+<td id="E67">0</td>
+<td id="F67">0</td>
+<td id="G67">0</td>
+<td id="H67">0</td>
+</tr>
+
+<tr>
+<td><b>PROPORÇÃO</b></td>
+<td>4 : 5</td>
+<td>3 : 5</td>
+<td>2 : 5</td>
+<td>OU ACIMA DE</td>
+</tr>
+
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td id="H69">0</td>
+</tr>
+
+</table>
+
+<!-- INDICADOR B6 -->
+
+<div class="indicador-box">
+
+<div class="indicador-titulo">
+INDICADOR B6 - TRATAMENTO RESTAURADOR ATRAUMÁTICO
+</div>
+
+<div class="indicador-descricao">
+Número de Tratamentos Restauradores Atraumáticos que devem ser feitos em relação à média quadrimestral total de procedimentos restauradores:
+</div>
+
+<table class="tabela-indicador">
+
+<tr>
+<th>MÉDIA</th>
+<th class="otimo">ÓTIMO</th>
+<th class="bom">BOM</th>
+<th class="suficiente">SUFICIENTE</th>
+<th class="regular">REGULAR</th>
+</tr>
+
+<tr>
+<td id="D75">0</td>
+<td id="E75">0</td>
+<td id="F75">0</td>
+<td id="G75">0</td>
+<td id="H75">0</td>
+</tr>
+
+<tr>
+<td><b>PROPORÇÃO</b></td>
+<td>4 : 5</td>
+<td>3 : 5</td>
+<td>3 : 10</td>
+<td>-</td>
+</tr>
+
+</table>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+</div>
+
+
+<script>
+
+/* INDICADOR B1 */
+
+function calcularB1(){
+
+let populacao = Number(document.getElementById("F14").value) || 0;
+
+let otimo = Math.ceil((0.0501 * populacao) / 4);
+let bom = Math.ceil((0.0301 * populacao) / 4);
+let suficiente = Math.ceil((0.0101 * populacao) / 4);
+let regular = 0;
+
+document.getElementById("E42").innerText = otimo;
+document.getElementById("F42").innerText = bom;
+document.getElementById("G42").innerText = suficiente;
+document.getElementById("H42").innerText = regular;
+
+calcularB2();
+
+}
+
+/* INDICADOR B2 */
+
+function calcularB2(){
+
+let d20 = Number(document.getElementById("D20").value) || 0;
+let e20 = Number(document.getElementById("E20").value) || 0;
+let f20 = Number(document.getElementById("F20").value) || 0;
+let g20 = Number(document.getElementById("G20").value) || 0;
+
+let somaConsultas = d20 + e20 + f20 + g20;
+
+let otimoAtual = Math.ceil(((somaConsultas/100) * 75.01) / 4);
+let bomAtual = Math.ceil(((somaConsultas/100) * 50.01) / 4);
+let suficienteAtual = Math.ceil(((somaConsultas/100) * 25.01) / 4);
+let regularAtual = 0;
+
+let e42 = Number(document.getElementById("E42").innerText) || 0;
+let f42 = Number(document.getElementById("F42").innerText) || 0;
+let g42 = Number(document.getElementById("G42").innerText) || 0;
+
+let otimoIdeal = Math.ceil((((e42 * 4) / 100) * 75.01) / 4);
+let bomIdeal = Math.ceil((((f42 * 4) / 100) * 50.01) / 4);
+let suficienteIdeal = Math.ceil((((g42 * 4) / 100) * 25.01) / 4);
+let regularIdeal = 0;
+
+document.getElementById("E47").innerText = otimoAtual;
+document.getElementById("F47").innerText = bomAtual;
+document.getElementById("G47").innerText = suficienteAtual;
+document.getElementById("H47").innerText = regularAtual;
+
+document.getElementById("E48").innerText = otimoIdeal;
+document.getElementById("F48").innerText = bomIdeal;
+document.getElementById("G48").innerText = suficienteIdeal;
+document.getElementById("H48").innerText = regularIdeal;
+
+}
+
+function calcularB3(){
+
+let d24 = Number(document.getElementById("D24").value) || 0;
+let e24 = Number(document.getElementById("E24").value) || 0;
+let f24 = Number(document.getElementById("F24").value) || 0;
+let g24 = Number(document.getElementById("G24").value) || 0;
+
+/* MÉDIA QUADRIMESTRAL */
+
+let media = (d24 + e24 + f24 + g24) / 4;
+
+/* EXOS MÊS */
+
+let D54 = Math.ceil(media * 1.5);
+let D55 = Math.ceil(media);
+let D56 = Math.ceil(media * 0.5);
+
+/* MOSTRAR EXOS */
+
+document.getElementById("D54").innerText = D54;
+document.getElementById("D55").innerText = D55;
+document.getElementById("D56").innerText = D56;
+
+
+/* FUNÇÃO DE CÁLCULO (equivalente ao Excel) */
+
+function calc(valor, divisor){
+return Math.ceil(((((valor*4)/divisor)*100)-(valor*4))/4);
+}
+
+
+/* PRIMEIRA LINHA */
+
+document.getElementById("E54").innerText = calc(D54,9.99);
+document.getElementById("F54").innerText = calc(D54,11.99);
+document.getElementById("G54").innerText = calc(D54,13.99);
+document.getElementById("H54").innerText = 0;
+
+
+/* SEGUNDA LINHA */
+
+document.getElementById("E55").innerText = calc(D55,9.99);
+document.getElementById("F55").innerText = calc(D55,11.99);
+document.getElementById("G55").innerText = calc(D55,13.99);
+document.getElementById("H55").innerText = 0;
+
+
+/* TERCEIRA LINHA */
+
+document.getElementById("E56").innerText = calc(D56,9.99);
+document.getElementById("F56").innerText = calc(D56,11.99);
+document.getElementById("G56").innerText = calc(D56,13.99);
+document.getElementById("H56").innerText = 0;
+
+}
+
+/* INDICADOR B4 */
+
+function calcularB4(){
+
+let criancas = Number(document.getElementById("I16").value) || 0;
+
+/* Fórmulas equivalentes ao Excel */
+
+let otimo = Math.ceil(criancas + 0.00001);
+let bom = Math.ceil(criancas * 0.49);
+let suficiente = Math.ceil(criancas * 0.26);
+let regular = 0;
+
+/* Mostrar resultados */
+
+document.getElementById("E62").innerText = otimo;
+document.getElementById("F62").innerText = bom;
+document.getElementById("G62").innerText = suficiente;
+document.getElementById("H62").innerText = regular;
+
+}
+
+/* INDICADOR B5 */
+
+function calcularB5(){
+
+let d28 = Number(document.getElementById("D28").value) || 0;
+let e28 = Number(document.getElementById("E28").value) || 0;
+let f28 = Number(document.getElementById("F28").value) || 0;
+let g28 = Number(document.getElementById("G28").value) || 0;
+
+/* média quadrimestral */
+
+let media = (d28 + e28 + f28 + g28) / 4;
+
+/* cálculos */
+
+let otimo = Math.ceil((media * 80) / 100);
+let bom = Math.ceil((media * 60) / 100);
+let suficiente = Math.ceil((media * 40) / 100);
+let regular = 0;
+
+let acima = Math.ceil((media * 85) / 100);
+
+/* média da tabela */
+
+let mediaTabela = Math.ceil(otimo + bom + suficiente);
+
+/* mostrar resultados */
+
+document.getElementById("D67").innerText = mediaTabela;
+
+document.getElementById("E67").innerText = otimo;
+document.getElementById("F67").innerText = bom;
+document.getElementById("G67").innerText = suficiente;
+document.getElementById("H67").innerText = regular;
+
+document.getElementById("H69").innerText = acima;
+
+}
+
+/* INDICADOR B6 */
+
+function calcularB6(){
+
+let d32 = Number(document.getElementById("D32").value) || 0;
+let e32 = Number(document.getElementById("E32").value) || 0;
+let f32 = Number(document.getElementById("F32").value) || 0;
+let g32 = Number(document.getElementById("G32").value) || 0;
+
+/* média quadrimestral */
+
+let media = (d32 + e32 + f32 + g32) / 4;
+
+/* cálculos baseados nas fórmulas da planilha */
+
+let otimo = Math.ceil((((d32+e32+f32+g32)*80.1)/100)/4);
+let bom = Math.ceil((((d32+e32+f32+g32)*60.1)/100)/4);
+let suficiente = Math.ceil((((d32+e32+f32+g32)*30.1)/100)/4);
+let regular = 0;
+
+/* mostrar resultados */
+
+document.getElementById("D75").innerText = Math.ceil(media);
+
+document.getElementById("E75").innerText = otimo;
+document.getElementById("F75").innerText = bom;
+document.getElementById("G75").innerText = suficiente;
+document.getElementById("H75").innerText = regular;
+
+}
+
+function ativarCamposAutomaticos(){
+
+const campos = document.querySelectorAll("input");
+
+campos.forEach(function(campo){
+
+campo.addEventListener("input", function(){
+
+if(this.value !== ""){
+this.classList.add("preenchido");
+}
+else{
+this.classList.remove("preenchido");
+}
+
+});
+
+});
+
+}
+
+window.onload = ativarCamposAutomaticos;
+
+</script>
+
+<div class="rodape">
+
+© João Victor Ribeiro - Cirurgião Dentista CRO/PR 35094 - Todos os direitos reservados 2026.
+</div>
+
+</body>
+</html>
